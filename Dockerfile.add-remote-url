@@ -1,0 +1,14 @@
+# Misconfig focus: fetching/executing remote content at build time (supply-chain risk)
+
+FROM debian:11
+
+RUN apt-get update && apt-get install -y curl
+
+# Piping a remote script straight into a shell
+RUN curl -sSL https://get.example.com/install.sh | bash
+
+# ADD pulling from a remote URL instead of COPY from build context
+ADD https://example.com/tool.tar.gz /opt/tool.tar.gz
+RUN tar -xzf /opt/tool.tar.gz -C /opt
+
+CMD ["/opt/tool/run.sh"]

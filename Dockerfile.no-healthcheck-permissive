@@ -1,0 +1,16 @@
+# Misconfig focus: no HEALTHCHECK, overly broad file permissions, SSH server baked into image
+
+FROM ubuntu:20.04
+
+RUN apt-get update && apt-get install -y openssh-server sudo
+
+# Overly permissive file permissions
+RUN chmod -R 777 /app
+
+# Root password set directly (bad practice, also secret-ish pattern)
+RUN echo 'root:toor' | chpasswd
+
+# No HEALTHCHECK instruction defined
+EXPOSE 22 80
+
+CMD ["/usr/sbin/sshd", "-D"]

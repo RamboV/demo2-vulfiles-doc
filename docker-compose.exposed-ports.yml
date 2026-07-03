@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:5.0        # outdated image
+    ports:
+      - "0.0.0.0:6379:6379"  # exposed to all interfaces, no auth configured
+
+  db:
+    image: mysql:5.7
+    environment:
+      - MYSQL_ROOT_PASSWORD=SuperSecretP@ssw0rd!
+      - MYSQL_DATABASE=app
+    ports:
+      - "3306:3306"
+
+  admin:
+    image: adminer
+    ports:
+      - "8080:8080"        # admin panel exposed publicly, no auth in front of it

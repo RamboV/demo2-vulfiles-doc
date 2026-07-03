@@ -1,0 +1,11 @@
+# Misconfig focus: container runs as root (no USER instruction)
+
+FROM node:18
+
+WORKDIR /app
+COPY . .
+RUN npm install
+
+# No USER instruction -> defaults to root
+EXPOSE 3000
+CMD ["node", "server.js"]

@@ -1,0 +1,9 @@
+# Misconfig focus: unpinned/mutable base image tag
+
+FROM python:latest
+
+WORKDIR /app
+COPY . .
+RUN pip install -r requirements.txt
+
+CMD ["python", "app.py"]
